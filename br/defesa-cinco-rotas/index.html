@@ -30,6 +30,9 @@
     .store-actions a:nth-child(2) { background:#18362f; }
     .proof { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; }
     .proof li { padding:7px 12px; border:1px solid #cddfba; border-radius:999px; background:white; font-weight:700; }
+    .first-battle { max-width:850px; margin:32px 0; padding:20px 24px; border:1px solid #cddfba; border-radius:18px; background:#f5fbf0; }
+    .first-battle h2 { margin-top:0; }
+    .first-battle p:last-child { margin-bottom:0; }
     .screens { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:32px 0; }
     .screens figure { min-width:0; margin:0; }
     .screens img { display:block; width:100%; height:auto; aspect-ratio:16 / 9; object-fit:contain; border-radius:14px; background:#102b28; box-shadow:0 12px 30px rgb(42 81 48 / 15%); }
@@ -60,7 +63,7 @@
     <section class="hero" aria-labelledby="title">
       <p class="eyebrow">GRÁTIS PARA IPHONE, IPAD E ANDROID NO BRASIL</p>
       <h1 id="title">O chefe avança pela direita.<br>Qual rota você salva?</h1>
-      <p class="lead">Defenda cinco rotas com heróis-frutas em Sunny Market, Moonlit Coast e Cloudcrest. Coloque um defensor na frente, cure sua equipe ou concentre o ataque antes que o chefe passe.</p>
+      <p class="lead">Defenda cinco rotas com heróis-frutas em Sunny Market, Moonlit Coast e Cloudcrest. Coloque um defensor: ele ataca automaticamente. Você escolhe onde fortalecer a equipe antes que os inimigos passem.</p>
       <div class="store-actions" id="download" aria-label="Escolha a loja do seu aparelho">
         <a href="https://apps.apple.com/br/app/fruit-stand-battle/id6797271636?pt=126491309&amp;ct=official_site_br_pt_20261103&amp;mt=8" data-umami-event="app_store_click">Baixar na App Store</a>
         <a href="https://play.google.com/store/apps/details?id=com.veralearn.zxx.fruitstandbattle&amp;hl=pt_BR&amp;gl=BR&amp;utm_source=official_site&amp;utm_medium=landing_page&amp;utm_campaign=official_site_br_pt_20261103" data-umami-event="google_play_click">Baixar no Google Play</a>
@@ -68,6 +71,11 @@
       <ul class="proof" aria-label="Características do jogo">
         <li>Offline após a instalação</li><li>Sem anúncios</li><li>Sem compras no app</li>
       </ul>
+    </section>
+    <section class="first-battle" aria-labelledby="first-battle-title">
+      <h2 id="first-battle-title">Como funciona a primeira batalha?</h2>
+      <p>Escolha uma rota e coloque um herói-fruta no tabuleiro. Ele ataca os inimigos automaticamente; você decide onde colocar o próximo defensor e quando reforçar as outras rotas.</p>
+      <p><strong>Preciso mirar ou disparar?</strong> Não. Sua decisão é montar a defesa das cinco rotas enquanto as ondas avançam.</p>
     </section>
     <section class="screens" aria-label="Capturas reais de jogo">
       <figure><img src="../../offline-android-game/assets/sunny-market.jpg" width="1600" height="900" alt="Batalha em Sunny Market com cinco rotas, heróis-frutas, um chefe e a interface completa em inglês" loading="eager"><figcaption>Sunny Market: proteja a rota mais ameaçada.</figcaption></figure>
