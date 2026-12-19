@@ -401,14 +401,35 @@ document.querySelector('#gameplay-retry').addEventListener('click', startGamepla
       const [base,translated] = await Promise.all([bundle('en'),bundle(code)]);
       if (token !== sequence) return;
       english = base; lookup = new Map(Object.entries(base).map(([key,value])=>[value,key])); dictionary = translated; active = code;
+      // The Vietnamese App Store does not list this game yet. Keep the global
+      // iOS copy for Vietnamese readers outside Vietnam, but give VN visitors
+      // an Android-only download promise on the homepage.
+      if (code === 'vi' && hasRegionHint('VN')) {
+        dictionary = { ...translated,
+          '10': 'Phòng thủ năm làn. Chơi miễn phí, không cần mạng trên Android.',
+          '54': 'Android',
+          '75': 'Trên Android. Xem',
+          '76': 'Google Play',
+          '133': 'Android',
+        };
+      }
       setGameplayMedia(code);
       setStoreCampaign(code);
       for (const guide of document.querySelectorAll('[data-locale-guide]')) {
         guide.toggleAttribute('hidden', guide.dataset.localeGuide !== code || (guide.dataset.regionGuide && !hasRegionHint(guide.dataset.regionGuide)));
       }
-      const appleStoreNotListed = (code === 'fr' && hasRegionHint('FR')) || (code === 'de' && hasRegionHint('DE'));
+      const appleStoreNotListed = (code === 'fr' && hasRegionHint('FR')) || (code === 'de' && hasRegionHint('DE')) || (code === 'vi' && hasRegionHint('VN'));
       for (const link of document.querySelectorAll('.home .hero-actions a[href*="apps.apple.com"], .home .game-actions a[href*="apps.apple.com"], .home .download-links a[href*="apps.apple.com"]')) {
         link.toggleAttribute('hidden', appleStoreNotListed);
+      }
+      if (appleStoreNotListed) {
+        for (const link of document.querySelectorAll('.home .hero-actions a[href*="play.google.com"], .home .game-actions a[href*="play.google.com"], .home .download-links a[href*="play.google.com"]')) {
+          link.classList.remove('outline');
+        }
+      } else if (!/Android/i.test(navigator.userAgent)) {
+        for (const link of document.querySelectorAll('.home .hero-actions a[href*="play.google.com"], .home .game-actions a[href*="play.google.com"], .home .download-links a[href*="play.google.com"]')) {
+          link.classList.add('outline');
+        }
       }
       walk();
       if (remember) {
