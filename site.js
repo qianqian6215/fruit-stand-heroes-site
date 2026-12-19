@@ -408,6 +408,7 @@ document.querySelector('#gameplay-retry').addEventListener('click', startGamepla
         fr: { region: 'FR', text: 'Cinq voies. Gratuit et hors ligne sur Android.', faqLead: 'Sur Android. Consultez', faqStore: 'Google Play' },
         de: { region: 'DE', text: 'Fünf Bahnen. Kostenlos offline auf Android.', faqLead: 'Auf Android.', faqStore: 'Bei Google Play' },
         vi: { region: 'VN', text: 'Phòng thủ năm làn. Chơi miễn phí, không cần mạng trên Android.', faqLead: 'Trên Android. Xem', faqStore: 'Google Play' },
+        'es-419': { region: 'ES', text: 'Cinco carriles. Gratis y sin conexión en Android.', faqLead: 'En Android. Consulta', faqStore: 'Google Play' },
       }[code];
       const appleStoreNotListed = Boolean(regionalAndroidCopy && hasRegionHint(regionalAndroidCopy.region));
       if (appleStoreNotListed) {
