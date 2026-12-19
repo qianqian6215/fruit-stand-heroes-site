@@ -128,15 +128,21 @@
       const [base,translated] = await Promise.all([bundle('en'),bundle(code)]);
       if (token !== sequence) return;
       english = base; lookup = new Map(Object.entries(base).map(([key,value])=>[value,key])); dictionary = translated; active = code;
-      // The Vietnamese App Store does not list this game yet. Keep the global
-      // iOS copy for Vietnamese readers outside Vietnam, but give VN visitors
-      // an Android-only download promise on the homepage.
-      if (code === 'vi' && hasRegionHint('VN')) {
+      // Keep the global dual-store copy for readers outside these regions.
+      // Where the local App Store does not list the game, align the visible
+      // homepage promise and FAQ with the available Android listing.
+      const regionalAndroidCopy = {
+        fr: { region: 'FR', text: 'Cinq voies. Gratuit et hors ligne sur Android.', faqLead: 'Sur Android. Consultez', faqStore: 'Google Play' },
+        de: { region: 'DE', text: 'Fünf Bahnen. Kostenlos offline auf Android.', faqLead: 'Auf Android.', faqStore: 'Bei Google Play' },
+        vi: { region: 'VN', text: 'Phòng thủ năm làn. Chơi miễn phí, không cần mạng trên Android.', faqLead: 'Trên Android. Xem', faqStore: 'Google Play' },
+      }[code];
+      const appleStoreNotListed = Boolean(regionalAndroidCopy && hasRegionHint(regionalAndroidCopy.region));
+      if (appleStoreNotListed) {
         dictionary = { ...translated,
-          '10': 'Phòng thủ năm làn. Chơi miễn phí, không cần mạng trên Android.',
+          '10': regionalAndroidCopy.text,
           '54': 'Android',
-          '75': 'Trên Android. Xem',
-          '76': 'Google Play',
+          '75': regionalAndroidCopy.faqLead,
+          '76': regionalAndroidCopy.faqStore,
           '133': 'Android',
         };
       }
@@ -145,7 +151,6 @@
       for (const guide of document.querySelectorAll('[data-locale-guide]')) {
         guide.toggleAttribute('hidden', guide.dataset.localeGuide !== code || (guide.dataset.regionGuide && !hasRegionHint(guide.dataset.regionGuide)));
       }
-      const appleStoreNotListed = (code === 'fr' && hasRegionHint('FR')) || (code === 'de' && hasRegionHint('DE')) || (code === 'vi' && hasRegionHint('VN'));
       for (const link of document.querySelectorAll('.home .hero-actions a[href*="apps.apple.com"], .home .game-actions a[href*="apps.apple.com"], .home .download-links a[href*="apps.apple.com"]')) {
         link.toggleAttribute('hidden', appleStoreNotListed);
       }
