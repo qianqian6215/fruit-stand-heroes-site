@@ -134,7 +134,7 @@
         guide.toggleAttribute('hidden', guide.dataset.localeGuide !== code || (guide.dataset.regionGuide && !hasRegionHint(guide.dataset.regionGuide)));
       }
       const appleStoreNotListed = (code === 'fr' && hasRegionHint('FR')) || (code === 'de' && hasRegionHint('DE'));
-      for (const link of document.querySelectorAll('.home .hero-actions a[href*="apps.apple.com"], .home .download-links a[href*="apps.apple.com"]')) {
+      for (const link of document.querySelectorAll('.home .hero-actions a[href*="apps.apple.com"], .home .game-actions a[href*="apps.apple.com"], .home .download-links a[href*="apps.apple.com"]')) {
         link.toggleAttribute('hidden', appleStoreNotListed);
       }
       walk();
