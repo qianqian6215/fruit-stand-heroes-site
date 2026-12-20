@@ -411,7 +411,7 @@ document.querySelector('#gameplay-retry').addEventListener('click', startGamepla
         vi: { text: 'Phòng thủ năm làn. Chơi miễn phí, không cần mạng trên Android.', faqLead: 'Trên Android. Xem', faqStore: 'Google Play' },
         'es-419': { text: 'Cinco carriles. Gratis y sin conexión en Android.', faqLead: 'En Android. Consulta', faqStore: 'Google Play' },
       }[code];
-      const appleStoreNotListed = Boolean(regionalAndroidCopy && ['FR','DE','VN','ES'].some(hasRegionHint));
+      const appleStoreNotListed = Boolean(regionalAndroidCopy && ['FR','DE','VN','ES','IT'].some(hasRegionHint));
       if (appleStoreNotListed) {
         dictionary = { ...translated,
           '10': regionalAndroidCopy.text,
