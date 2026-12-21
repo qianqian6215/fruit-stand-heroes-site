@@ -33,6 +33,7 @@
     .button { display: inline-block; padding: 13px 20px; border-radius: 999px; background: #087f6c; color: #fff; font-weight: 800; text-decoration: none; box-shadow: 0 8px 22px rgb(8 127 108 / 22%); }
     .button:hover { background: #056956; }
     .store-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .store-actions a[hidden], #region-store-note[hidden] { display: none; }
     .button.secondary { background: #fff; color: #087f6c; border: 2px solid #087f6c; box-shadow: none; }
     .button.secondary:hover { background: #e9f5ef; }
     .trust { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 34px; padding: 0; list-style: none; }
@@ -54,6 +55,8 @@
     .faq p { margin-bottom: 0; }
     .cta { text-align: center; padding: 32px; }
     .cta .store-actions { justify-content: center; }
+    #region-store-note { max-width: 640px; margin: 10px 0 0; color: #4b6057; }
+    #show-both-stores { padding: 0; border: 0; background: none; color: #056956; font: inherit; text-decoration: underline; cursor: pointer; }
     footer { width: min(920px, calc(100% - 32px)); margin: 0 auto; padding: 0 0 48px; color: #61716b; }
     footer a { margin-right: 18px; }
     @media (min-width: 720px) {
@@ -85,6 +88,7 @@
   }
   </script>
   <script src="/analytics-qa.js"></script>
+  <script defer src="/offline-iphone-game/region-store.js?v=20261221"></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="ccf64b40-41e2-4291-b303-f5e319e7ea1b" data-domains="fruitstandbattle.com,www.fruitstandbattle.com" data-before-send="fsbAnalyticsBeforeSend"></script>
 </head>
 <body>
@@ -102,6 +106,7 @@
         <a class="button" href="https://apps.apple.com/app/fruit-stand-battle/id6797271636?pt=126491309&amp;ct=official_site_ios_offline_oct2026&amp;mt=8" data-umami-event="app_store_click">Download on App Store</a>
         <a class="button secondary" href="https://play.google.com/store/apps/details?id=com.veralearn.zxx.fruitstandbattle&amp;utm_source=official_site&amp;utm_medium=seo&amp;utm_campaign=offline_android_oct2026" data-umami-event="google_play_click">Get it on Google Play</a>
       </div>
+      <p id="region-store-note" hidden>Your browser region currently points to our Android download. If your App Store account uses another region, <button type="button" id="show-both-stores">show both stores</button>.</p>
       <ul class="trust" aria-label="Game highlights">
         <li>Works offline after installation</li>
         <li>No ads</li>
